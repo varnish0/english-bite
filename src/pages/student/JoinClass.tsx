@@ -19,9 +19,10 @@ export default function JoinClass() {
   async function join() {
     setBusy(true)
     setError(null)
-    const { error } = await supabase.rpc('join_class', { code: code.trim() })
+    const { data, error } = await supabase.rpc('join_class', { code: code.trim() })
     setBusy(false)
-    if (error) return setError(error.message.includes('does not match') ? "We couldn't find that class. Check the code." : error.message)
+    if (error) return setError(error.message)
+    if (!(data as { id?: string } | null)?.id) return setError("We couldn't find that class. Check the code.")
     nav(another ? '/profile' : '/buddy', { replace: true })
   }
 

@@ -278,4 +278,6 @@ export default async (req: Request, context: Context) => {
 
 export const config: Config = {
   path: ['/mcp', '/mcp/:token'],
+  // plenty for a teacher chatting with Claude, stops anyone hammering the endpoint
+  rateLimit: { windowLimit: 120, windowSize: 60, aggregateBy: ['ip', 'domain'] },
 }
