@@ -1,0 +1,114 @@
+@import "tailwindcss";
+@import "@fontsource-variable/nunito";
+@import "@fontsource-variable/figtree";
+
+/* English Bite design tokens (from the Claude Design file) */
+:root,
+[data-theme="light"] {
+  --canvas: #F1E8DC;
+  --bg: #FFF8EF;
+  --surface: #FFFFFF;
+  --surface-2: #FBF1E4;
+  --line: #EEE1D0;
+  --ink: #2B2118;
+  --muted: #7A6B5D;
+  --primary: #EB5A26;
+  --primary-dk: #B8400F;
+  --primary-soft: #FFE6DA;
+  --primary-ink: #B8400F;
+  --indigo: #5B4BE8;
+  --indigo-dk: #3F31B5;
+  --indigo-soft: #ECE9FF;
+  --indigo-ink: #4335C4;
+  --ok: #1FA866;
+  --ok-dk: #13804B;
+  --ok-soft: #DDF5E8;
+  --ok-ink: #0F7343;
+  --err: #E8424F;
+  --err-dk: #B62A36;
+  --err-soft: #FFE3E5;
+  --err-ink: #B2232F;
+  --warn: #FFB020;
+  --warn-dk: #D18A00;
+  --warn-soft: #FFF1D1;
+  --warn-ink: #8F5D00;
+  --teal: #14A3A3;
+  --teal-dk: #0B7373;
+  --teal-soft: #D9F4F2;
+  --teal-ink: #0B7373;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --canvas: #0F0C0A; --bg: #1C1714; --surface: #27201B; --surface-2: #2F2722; --line: #3E342C;
+    --ink: #FBF3EA; --muted: #BBAC9E;
+    --primary: #F2672F; --primary-dk: #A8400F; --primary-soft: #4A2818; --primary-ink: #FFA27A;
+    --indigo: #6F61F0; --indigo-dk: #3E31A8; --indigo-soft: #2C2650; --indigo-ink: #B6ADFF;
+    --ok: #25B571; --ok-dk: #137A48; --ok-soft: #163A28; --ok-ink: #7FE0AE;
+    --err: #F0525F; --err-dk: #A82633; --err-soft: #45202A; --err-ink: #FF9AA2;
+    --warn: #FFB82E; --warn-dk: #B07800; --warn-soft: #3F3216; --warn-ink: #FFD27A;
+    --teal: #1FB5B5; --teal-dk: #0B7373; --teal-soft: #123A3A; --teal-ink: #7EE0DD;
+  }
+}
+[data-theme="dark"] {
+  --canvas: #0F0C0A; --bg: #1C1714; --surface: #27201B; --surface-2: #2F2722; --line: #3E342C;
+  --ink: #FBF3EA; --muted: #BBAC9E;
+  --primary: #F2672F; --primary-dk: #A8400F; --primary-soft: #4A2818; --primary-ink: #FFA27A;
+  --indigo: #6F61F0; --indigo-dk: #3E31A8; --indigo-soft: #2C2650; --indigo-ink: #B6ADFF;
+  --ok: #25B571; --ok-dk: #137A48; --ok-soft: #163A28; --ok-ink: #7FE0AE;
+  --err: #F0525F; --err-dk: #A82633; --err-soft: #45202A; --err-ink: #FF9AA2;
+  --warn: #FFB82E; --warn-dk: #B07800; --warn-soft: #3F3216; --warn-ink: #FFD27A;
+  --teal: #1FB5B5; --teal-dk: #0B7373; --teal-soft: #123A3A; --teal-ink: #7EE0DD;
+}
+
+/* Expose tokens to Tailwind: bg-primary, text-muted, border-line, font-head… */
+@theme inline {
+  --color-canvas: var(--canvas);
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-line: var(--line);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-primary: var(--primary);
+  --color-primary-dk: var(--primary-dk);
+  --color-primary-soft: var(--primary-soft);
+  --color-primary-ink: var(--primary-ink);
+  --color-indigo: var(--indigo);
+  --color-indigo-dk: var(--indigo-dk);
+  --color-indigo-soft: var(--indigo-soft);
+  --color-indigo-ink: var(--indigo-ink);
+  --color-ok: var(--ok);
+  --color-ok-dk: var(--ok-dk);
+  --color-ok-soft: var(--ok-soft);
+  --color-ok-ink: var(--ok-ink);
+  --color-err: var(--err);
+  --color-err-dk: var(--err-dk);
+  --color-err-soft: var(--err-soft);
+  --color-err-ink: var(--err-ink);
+  --color-warn: var(--warn);
+  --color-warn-dk: var(--warn-dk);
+  --color-warn-soft: var(--warn-soft);
+  --color-warn-ink: var(--warn-ink);
+  --color-teal: var(--teal);
+  --color-teal-dk: var(--teal-dk);
+  --color-teal-soft: var(--teal-soft);
+  --color-teal-ink: var(--teal-ink);
+  --font-head: 'Nunito Variable', system-ui, sans-serif;
+  --font-body: 'Figtree Variable', system-ui, sans-serif;
+}
+
+/* Base styles live in a layer so Tailwind utilities can override them */
+@layer base {
+  html, body, #root { min-height: 100%; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--font-body);
+    -webkit-font-smoothing: antialiased;
+  }
+  :focus-visible { outline: 3px solid var(--indigo); outline-offset: 2px; }
+  a { color: var(--primary-ink); font-weight: 700; text-decoration: none; }
+  a:hover { text-decoration: underline; }
+}
