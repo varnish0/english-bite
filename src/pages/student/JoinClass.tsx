@@ -5,12 +5,14 @@ import { motion } from 'framer-motion'
 import { supabase } from '../../lib/supabase'
 import { Buddy } from '../../components/Buddy'
 import { Button } from '../../components/ui'
+import { useAuth } from '../../auth/AuthProvider'
 
 const CODE_RE = /^ENG-?[A-Z0-9]{4}$/i
 
 export default function JoinClass() {
   const nav = useNavigate()
   const another = useSearchParams()[0].has('another')
+  const { signOut } = useAuth()
   const [code, setCode] = useState('')
   const [error, setError] = useState<string | null>(null)
   const [busy, setBusy] = useState(false)
@@ -65,6 +67,11 @@ export default function JoinClass() {
         <Button type="submit" className="mt-auto" disabled={!valid} loading={busy}>
           Join class
         </Button>
+        {!another && (
+          <button type="button" onClick={signOut} className="self-center text-muted font-head font-extrabold text-sm underline cursor-pointer">
+            Log out
+          </button>
+        )}
       </form>
     </div>
   )
